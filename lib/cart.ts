@@ -4,7 +4,7 @@
 // всегда берутся из lib/products, чтобы они не расходились.
 
 import { useSyncExternalStore } from "react";
-import { getProduct, MAX_QUANTITY, type CartLine } from "./products";
+import { getProduct, getMaxQuantity, type CartLine } from "./products";
 
 export const CART_KEY = "evseev-cart";
 export const CART_EVENT = "cart-updated";
@@ -36,15 +36,16 @@ export function normalizeCart(value: unknown): CartLine[] {
     }
 
     const rawQuantity = Number(item.quantity ?? item.qty ?? 1);
+    const maxQuantity = getMaxQuantity(product);
     const quantity = Number.isFinite(rawQuantity)
-      ? Math.min(MAX_QUANTITY, Math.max(1, Math.round(rawQuantity)))
+      ? Math.min(maxQuantity, Math.max(1, Math.round(rawQuantity)))
       : 1;
 
     const existing = lines.find(
       (line) => line.id === realId && line.size === size
     );
     if (existing) {
-      existing.quantity = Math.min(MAX_QUANTITY, existing.quantity + quantity);
+      existing.quantity = Math.min(maxQuantity, existing.quantity + quantity);
     } else {
       lines.push({ id: realId, size, quantity });
     }
@@ -80,20 +81,22 @@ export function addToCart(
   quantity = 1
 ): CartLine[] {
   const lines = readCart();
+  const product = getProduct(id);
+  const maxQuantity = getMaxQuantity(product);
   const existing = lines.find(
     (line) => line.id === id && line.size === size
   );
 
   if (existing) {
     existing.quantity = Math.min(
-      MAX_QUANTITY,
+      maxQuantity,
       existing.quantity + Math.max(1, quantity)
     );
   } else {
     lines.push({
       id,
       size,
-      quantity: Math.min(MAX_QUANTITY, Math.max(1, quantity)),
+      quantity: Math.min(maxQuantity, Math.max(1, quantity)),
     });
   }
 

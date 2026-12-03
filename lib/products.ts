@@ -21,6 +21,12 @@ export type Product = {
   isMystery?: boolean;
   /** Скрыть из общего каталога, но оставить карточку и покупку доступными */
   hidden?: boolean;
+  /** Максимум штук в заказе (для уникальных вещей — 1) */
+  maxQuantity?: number;
+  /** Заметка о коллекционном статусе вещи */
+  collectorNote?: string;
+  /** Ручная категория для составных образов */
+  category?: ProductCategory;
 };
 
 export type CartLine = {
@@ -34,6 +40,14 @@ export const BUNDLE_IDS = ["school-jeans", "sex-shirt", "el-shirt"] as const;
 export const BUNDLE_DISCOUNT = 0.15;
 
 export const MAX_QUANTITY = 10;
+
+/** Уникальные вещи нельзя положить в корзину больше одной штуки */
+export function getMaxQuantity(product: Product | undefined): number {
+  return product?.maxQuantity ?? MAX_QUANTITY;
+}
+
+const PROTEST_COLLECTOR_NOTE =
+  "Это изделие создано исключительно для коллекционирования и не предназначено для эксплуатации. Мы не гарантируем надёжность и качество изделия. Каждое изделие изготовлено исключительно в единственном экземпляре.";
 
 export const products: Product[] = [
   {
@@ -364,6 +378,125 @@ export const products: Product[] = [
     collection: "capsule",
     isPreorder: true,
     preorderDate: "после 12.12.2026",
+  },
+  {
+    id: "protest-apocalypse",
+    name: "APOCALYPSE",
+    price: 17420,
+    images: ["/collections/protest/apocalypse-1.webp", "/collections/protest/apocalypse-2.webp"],
+    description:
+      "Цельный образ: переконструированный поварской китель с гвоздями на спине и высоким воротом, а также деконструированные шорты анатомической посадки. Материал — производственный хлопок.",
+    material: "ПРОИЗВОДСТВЕННЫЙ ХЛОПОК",
+    sizes: [],
+    collection: "protest",
+    category: "outerwear",
+    limitedDrop: true,
+    maxQuantity: 1,
+    collectorNote: PROTEST_COLLECTOR_NOTE,
+  },
+  {
+    id: "protest-confusion",
+    name: "CONFUSION",
+    price: 22120,
+    images: ["/collections/protest/confusion-1.webp", "/collections/protest/confusion-2.webp"],
+    description:
+      "Цельный образ: футболка из мягкой кулирки плотностью 220 г/м², вываренная в чайном растворе на протяжении трёх месяцев. Из-за неравномерного окраса и плесневения чайных молекул цвет получился уникальным. Штаны прямого фасона из двух материалов — производственного хлопка и лёгкого брезента.",
+    material: "КУЛИРКА 220 Г/М² / ХЛОПОК / ЛЁГКИЙ БРЕЗЕНТ",
+    sizes: [],
+    collection: "protest",
+    category: "tops",
+    limitedDrop: true,
+    maxQuantity: 1,
+    collectorNote: PROTEST_COLLECTOR_NOTE,
+  },
+  {
+    id: "protest-stealth",
+    name: "STEALTH",
+    price: 33770,
+    images: ["/collections/protest/stealth-1.webp", "/collections/protest/stealth-2.webp"],
+    description:
+      "Цельный образ: майка из мягкой кулирки 220 г/м², вываренная в чае вместе с предыдущей майкой, но с изначально зелёным оттенком. Камуфляжный комбинезон 1989 года с завода по строительству мостов и дорог города Капшагай, фасон переработан.",
+    material: "КУЛИРКА 220 Г/М² / КОМБИНЕЗОН 1989",
+    sizes: [],
+    collection: "protest",
+    category: "outerwear",
+    limitedDrop: true,
+    maxQuantity: 1,
+    collectorNote: PROTEST_COLLECTOR_NOTE,
+  },
+  {
+    id: "protest-kiray",
+    name: "KIRAY",
+    price: 111111,
+    images: ["/collections/protest/kiray-1.webp", "/collections/protest/kiray-2.webp"],
+    description: "???",
+    material: "НЕ УКАЗАН",
+    sizes: [],
+    collection: "protest",
+    category: "outerwear",
+    limitedDrop: true,
+    maxQuantity: 1,
+    collectorNote: PROTEST_COLLECTOR_NOTE,
+  },
+  {
+    id: "protest-pieces-of-trash",
+    name: "PIECES OF TRASH",
+    price: 20110,
+    images: ["/collections/protest/pieces-of-trash-1.webp"],
+    description:
+      "Цельный образ: куртка, сшитая из разных кусков плотного белого хлопка в единое полотно. Окрашена естественным образом — подвешена на тонкой нити на высоте 20 метров над уровнем земли, сверху посыпана порошковой чёрной краской, а капли дождя завершили окрашивание. Джинсы классического прямого фасона — в честь протеста, как и сама куртка.",
+    material: "ПЛОТНЫЙ БЕЛЫЙ ХЛОПОК / ДЕНИМ",
+    sizes: [],
+    collection: "protest",
+    category: "outerwear",
+    limitedDrop: true,
+    maxQuantity: 1,
+    collectorNote: PROTEST_COLLECTOR_NOTE,
+  },
+  {
+    id: "protest-ideal",
+    name: "IDEAL",
+    price: 22111,
+    images: ["/collections/protest/ideal-1.webp", "/collections/protest/ideal-2.webp"],
+    description:
+      "Цельный образ: плащ из мягкой натуральной хлопковой ткани советских времён, приятной к телу. Джинсы под плащом — из плотной белой саржи, полностью по деконструктивным лекалам, окрашены методом шелкографии производственным чёрным матовым акрилом, с расклешением от колена.",
+    material: "СОВЕТСКИЙ ХЛОПОК / ПЛОТНАЯ БЕЛАЯ САРЖА",
+    sizes: [],
+    collection: "protest",
+    category: "outerwear",
+    limitedDrop: true,
+    maxQuantity: 1,
+    collectorNote: PROTEST_COLLECTOR_NOTE,
+  },
+  {
+    id: "protest-voltage",
+    name: "VOLTAGE",
+    price: 15120,
+    images: ["/collections/protest/voltage-1.webp", "/collections/protest/voltage-2.webp"],
+    description:
+      "Цельный образ: слим-фит куртка из плотного чёрного денима 320 г/м², на подкладке — производственный белый натуральный хлопок. Анатомическая куртка, изначально разработанная для выступлений по игре на пианино. Джинсы-клёш с деконструктивным лекалом и швами в форме креста на передней части, материал — плотный деним 300 г/м².",
+    material: "ДЕНИМ 320 Г/М² / ХЛОПОК / ДЕНИМ 300 Г/М²",
+    sizes: [],
+    collection: "protest",
+    category: "outerwear",
+    limitedDrop: true,
+    maxQuantity: 1,
+    collectorNote: PROTEST_COLLECTOR_NOTE,
+  },
+  {
+    id: "protest-perversion",
+    name: "PERVERSION",
+    price: 32700,
+    images: ["/collections/protest/perversion-1.webp", "/collections/protest/perversion-2.webp"],
+    description:
+      "Цельный образ на повседневную основу. Большой капюшон с множеством вариаций носки. Укороченная линия талии — ровно по бёдрам. Завязки на рукавах для укорачивания или поддержки. Огромное полотно ткани в нижней части изделия — для множества вариаций носки и изменения фасона без каких-либо усилий.",
+    material: "НЕ УКАЗАН",
+    sizes: [],
+    collection: "protest",
+    category: "outerwear",
+    limitedDrop: true,
+    maxQuantity: 1,
+    collectorNote: PROTEST_COLLECTOR_NOTE,
   }
 ];
 
@@ -396,6 +529,7 @@ export const productCategories: { id: ProductCategory | "all"; label: string }[]
 
 /** Категория выводится из названия и коллекции, чтобы не дублировать данные в каталоге. */
 export function getProductCategory(product: Product): ProductCategory {
+  if (product.category) return product.category;
   if (product.collection === "keychains") return "keychains";
   if (product.collection === "accessories") return "accessories";
   if (/(ШАПКА|HAT|CAP)/i.test(product.name)) return "accessories";

@@ -5,7 +5,8 @@ import { collections } from "@/lib/collections";
 
 export const metadata: Metadata = {
   title: "Коллекции",
-  description: "Капсульные коллекции EVSEEV: Winter 2.6, Distressed и Влад Дробышев.",
+  description:
+    "Капсульные коллекции EVSEEV: Winter 2.6, Distressed, Влад Дробышев и PROTEST.",
 };
 
 export default function CollectionsPage() {
@@ -63,7 +64,7 @@ export default function CollectionsPage() {
 
                 <div className="mt-6 flex items-center justify-between border-t border-line pt-4">
                   <span className="text-[9px] uppercase tracking-[0.18em] text-muted">
-                    {collection.count} вещи в капсуле
+                    {collection.count} {collection.countLabel ?? "вещи в капсуле"}
                   </span>
                   <span className="flex items-center gap-3 text-[10px] uppercase tracking-[0.18em]">
                     Смотреть

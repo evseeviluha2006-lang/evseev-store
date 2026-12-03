@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import SizeGuide from "@/_components/SizeGuide";
-import { writeCart } from "@/lib/cart";
+import { addToCart } from "@/lib/cart";
 import { computeTotals, formatPrice, getProduct, type CartLine } from "@/lib/products";
 
 const SIZES = ["S", "M", "L", "XL"];
@@ -40,7 +40,10 @@ export default function SchoolJeansPage() {
     if (lookSelected.sexShirt) lines.push({ id: "sex-shirt", size: selectedSize, quantity: 1 });
     if (lookSelected.elShirt) lines.push({ id: "el-shirt", size: selectedSize, quantity: 1 });
 
-    writeCart(lines);
+    // Добавляем к уже лежащим в корзине вещам, а не затираем её.
+    for (const line of lines) {
+      addToCart(line.id, line.size, line.quantity);
+    }
     router.push("/checkout");
   };
 
@@ -123,7 +126,7 @@ export default function SchoolJeansPage() {
             onClick={reserve}
             className="mt-6 flex w-full items-center justify-between gap-6 bg-ink px-6 py-4 text-[10px] font-medium uppercase tracking-[0.2em] text-paper transition-colors hover:bg-acid hover:text-ink md:py-5"
           >
-            Забронировать пару
+            Оформить предзаказ
             <span aria-hidden>→</span>
           </button>
 

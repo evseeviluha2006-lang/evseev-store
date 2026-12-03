@@ -94,6 +94,12 @@ export default function ProductCard({ product, priority = false, index, classNam
       <p className="mt-1 text-[9px] uppercase tracking-[0.18em] text-muted">
         {collectionLabel(product.collection)}
       </p>
+
+      {product.collectorNote && (
+        <p className="mt-2 border-t border-line pt-2 text-[8px] leading-relaxed tracking-[0.01em] text-muted">
+          {product.collectorNote}
+        </p>
+      )}
     </Link>
   );
 }

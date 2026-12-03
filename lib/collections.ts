@@ -9,6 +9,7 @@ export type CollectionMeta = {
   href: string;
   description: string;
   count: number;
+  countLabel?: string;
 };
 
 export const collections: CollectionMeta[] = [
@@ -45,6 +46,18 @@ export const collections: CollectionMeta[] = [
       "Капсула, посвященная другу. Три вещи, собранные в один образ: футболка, лонгслив и накидка.",
     count: 3,
   },
+  {
+    slug: "protest",
+    title: "PROTEST",
+    tag: "SHOW / 30.11.2026",
+    year: "2026",
+    cover: "/collections/protest/cover.webp",
+    href: "/collections/protest",
+    description:
+      "Коллекция, посвященная показу 30 ноября 2026 года. Восемь цельных образов, собранных вручную.",
+    count: 8,
+    countLabel: "образов",
+  },
 ];
 
 /** Человекочитаемые подписи для поля collection товара */
@@ -61,6 +74,7 @@ export const collectionLabels: Record<string, string> = {
   radioevs: "RADIOEVS",
   winter: "WINTER 2.6",
   capsule: "CAPSULE DROP",
+  protest: "PROTEST",
 };
 
 export function collectionLabel(collection: string) {

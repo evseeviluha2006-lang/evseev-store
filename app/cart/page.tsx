@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { countCartItems, useCartLines, writeCart } from "@/lib/cart";
-import { computeTotals, formatPrice, MAX_QUANTITY, type CartLine } from "@/lib/products";
+import { computeTotals, formatPrice, getMaxQuantity, getProduct, type CartLine } from "@/lib/products";
 import { useIsClient } from "@/lib/use-is-client";
 
 export default function CartPage() {
@@ -20,13 +20,14 @@ export default function CartPage() {
 
     const without = lines.filter((line) => !(line.id === id && line.size === oldSize));
     const existing = without.find((line) => line.id === id && line.size === newSize);
+    const maxQuantity = getMaxQuantity(getProduct(id));
 
     const next = existing
       ? without.map((line) =>
           line.id === id && line.size === newSize
             ? {
                 ...line,
-                quantity: Math.min(MAX_QUANTITY, line.quantity + target.quantity),
+                quantity: Math.min(maxQuantity, line.quantity + target.quantity),
               }
             : line
         )
@@ -36,11 +37,12 @@ export default function CartPage() {
   };
 
   const updateQuantity = (id: string, size: string, delta: number) => {
+    const maxQuantity = getMaxQuantity(getProduct(id));
     const next = lines.map((line) =>
       line.id === id && line.size === size
         ? {
             ...line,
-            quantity: Math.min(MAX_QUANTITY, Math.max(1, line.quantity + delta)),
+            quantity: Math.min(maxQuantity, Math.max(1, line.quantity + delta)),
           }
         : line
     );
@@ -114,6 +116,7 @@ export default function CartPage() {
                 {totals.items.map((item, index) => {
                   const lineKey = item.id + ":" + (item.size || "nosize") + ":" + index;
                   const missingSize = !item.size && item.product.sizes.length > 0;
+                  const maxQuantity = getMaxQuantity(item.product);
 
                   return (
                     <div
@@ -190,7 +193,12 @@ export default function CartPage() {
                           <button
                             type="button"
                             onClick={() => updateQuantity(item.id, item.size, 1)}
-                            className="grid h-10 w-10 place-items-center text-sm transition-colors hover:bg-paper-2"
+                            disabled={item.quantity >= maxQuantity}
+                            className={`grid h-10 w-10 place-items-center text-sm transition-colors ${
+                              item.quantity >= maxQuantity
+                                ? "cursor-not-allowed text-muted/30"
+                                : "hover:bg-paper-2"
+                            }`}
                             aria-label="Увеличить количество"
                           >
                             +

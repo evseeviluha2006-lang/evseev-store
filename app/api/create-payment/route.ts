@@ -1,9 +1,8 @@
 import { NextResponse } from "next/server";
-import { computeTotals, getProduct, type CartLine } from "@/lib/products";
+import { computeTotals, getMaxQuantity, getProduct, type CartLine } from "@/lib/products";
 import { escapeHtml, sendToTelegram } from "@/lib/telegram";
 
 const MAX_ITEMS = 50;
-const MAX_QUANTITY = 10;
 const MAX_AMOUNT = 1_000_000;
 
 type Customer = {
@@ -66,7 +65,7 @@ function parseItems(value: unknown): string | CartLine[] {
     if (
       !Number.isInteger(quantity) ||
       quantity < 1 ||
-      quantity > MAX_QUANTITY
+      quantity > getMaxQuantity(product)
     ) {
       return `Неверное количество для ${product.name}`;
     }

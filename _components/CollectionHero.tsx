@@ -9,6 +9,7 @@ type Props = {
   video?: string;
   year: string;
   count: number;
+  countUnit?: string;
 };
 
 export default function CollectionHero({
@@ -19,6 +20,7 @@ export default function CollectionHero({
   video,
   year,
   count,
+  countUnit = "вещи",
 }: Props) {
   return (
     <section className="relative h-[82svh] max-h-[920px] min-h-[540px] overflow-hidden bg-ink text-paper">
@@ -52,7 +54,7 @@ export default function CollectionHero({
             ← Все коллекции
           </Link>
           <span>
-            {year} / {String(count).padStart(2, "0")} вещи
+            {year} / {String(count).padStart(2, "0")} {countUnit}
           </span>
         </div>
       </div>
