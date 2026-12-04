@@ -442,7 +442,7 @@ export const products: Product[] = [
     id: "protest-pieces-of-trash",
     name: "PIECES OF TRASH",
     price: 20110,
-    images: ["/collections/protest/pieces-of-trash-1.webp"],
+    images: ["/collections/protest/pieces-of-trash-cover.webp", "/collections/protest/pieces-of-trash-1.webp"],
     description:
       "Цельный образ: куртка, сшитая из разных кусков плотного белого хлопка в единое полотно. Окрашена естественным образом — подвешена на тонкой нити на высоте 20 метров над уровнем земли, сверху посыпана порошковой чёрной краской, а капли дождя завершили окрашивание. Джинсы классического прямого фасона — в честь протеста, как и сама куртка.",
     material: "ПЛОТНЫЙ БЕЛЫЙ ХЛОПОК / ДЕНИМ",
