@@ -7,6 +7,7 @@ import {
   useState,
   type FormEvent,
 } from "react";
+import AdminTabs from "./_components/AdminTabs";
 
 const STORAGE_KEY = "evseev-admin-password";
 const SITE_URL = "https://www.evseev.store";
@@ -304,6 +305,8 @@ export default function AdminPage() {
 
   return (
     <main className="wrap py-10 md:py-14">
+      <AdminTabs />
+
       <div className="flex flex-wrap items-end justify-between gap-5 border-b border-ink pb-6">
         <div>
           <p className="eyebrow text-muted">EVSEEV / Admin</p>
