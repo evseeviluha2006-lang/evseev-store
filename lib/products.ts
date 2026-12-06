@@ -19,6 +19,8 @@ export type Product = {
   limitedDrop?: boolean;
   /** Товар-сюрприз: покупатель не выбирает конкретный вариант */
   isMystery?: boolean;
+  /** Товар распродан / недоступен для покупки */
+  soldOut?: boolean;
   /** Скрыть из общего каталога, но оставить карточку и покупку доступными */
   hidden?: boolean;
   /** Максимум штук в заказе (для уникальных вещей — 1) */
@@ -107,6 +109,17 @@ export const products: Product[] = [
     sizes: ["S", "M"],
     collection: "accessories",
     hasSizeGuide: true,
+    soldOut: true,
+  },
+  {
+    id: "hat-sex-red",
+    name: "HAT - SEX // RED",
+    price: 1500,
+    images: ["/hat-sex-red.jpg"],
+    description: "Шапка SEX в красной расцветке. Ручное производство.",
+    material: "РУЧНОЕ ПРОИЗВОДСТВО",
+    sizes: ["ONE SIZE"],
+    collection: "accessories",
   },
   {
     id: "distress-wallet",

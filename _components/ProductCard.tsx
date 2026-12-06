@@ -41,7 +41,7 @@ export default function ProductCard({ product, priority = false, index, classNam
           />
         )}
 
-        {typeof index === "number" && !product.isPreorder && !product.limitedDrop && (
+        {typeof index === "number" && !product.isPreorder && !product.limitedDrop && !product.soldOut && (
           <span className="absolute top-2.5 left-2.5 text-[9px] tabular-nums tracking-[0.18em] text-paper mix-blend-difference">
             {String(index + 1).padStart(2, "0")}
           </span>
@@ -56,6 +56,12 @@ export default function ProductCard({ product, priority = false, index, classNam
         {product.limitedDrop && !product.isPreorder && (
           <span className="absolute top-2.5 left-2.5 bg-ink px-2 py-1 text-[9px] font-medium uppercase tracking-[0.16em] text-paper">
             Limited drop
+          </span>
+        )}
+
+        {product.soldOut && (
+          <span className="absolute top-2.5 left-2.5 bg-paper px-2 py-1 text-[9px] font-medium uppercase tracking-[0.16em] text-ink">
+            Sold
           </span>
         )}
 
@@ -86,8 +92,8 @@ export default function ProductCard({ product, priority = false, index, classNam
         <h3 className="text-[11px] leading-snug font-medium uppercase tracking-[0.04em] md:text-[12px]">
           {product.name}
         </h3>
-        <span className="text-[11px] tabular-nums whitespace-nowrap md:text-[12px]">
-          {formatPrice(product.price)}
+        <span className="text-[11px] tabular-nums whitespace-nowrap uppercase md:text-[12px]">
+          {product.soldOut ? "SOLD" : formatPrice(product.price)}
         </span>
       </div>
 

@@ -53,6 +53,10 @@ function parseItems(value: unknown): string | CartLine[] {
       return `Неизвестный товар: ${id || "без id"}`;
     }
 
+    if (product.soldOut) {
+      return `Товар распродан: ${product.name}`;
+    }
+
     const sizeFromClient = typeof item.size === "string" ? item.size : "";
     // У товара единственный размер — не ругаемся на старую корзину, просто берём его
     const size =

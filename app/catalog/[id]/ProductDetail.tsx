@@ -214,10 +214,18 @@ export default function ProductDetail({ id }: { id: string }) {
           </h1>
 
           <div className="mt-4 flex flex-wrap items-center gap-4">
-            <span className="text-[17px] tabular-nums">{formatPrice(product.price)}</span>
+            <span className="text-[17px] tabular-nums uppercase">
+              {product.soldOut ? "SOLD" : formatPrice(product.price)}
+            </span>
             <span className="flex items-center gap-2 text-[9px] uppercase tracking-[0.16em] text-muted">
-              <span className="h-1.5 w-1.5 rounded-full bg-ink" aria-hidden />
-              {product.isPreorder ? "Предзаказ" : product.limitedDrop ? "Limited drop" : "В наличии"}
+              <span className={`h-1.5 w-1.5 rounded-full ${product.soldOut ? "bg-muted" : "bg-ink"}`} aria-hidden />
+              {product.soldOut
+                ? "Sold out"
+                : product.isPreorder
+                  ? "Предзаказ"
+                  : product.limitedDrop
+                    ? "Limited drop"
+                    : "В наличии"}
             </span>
           </div>
 
@@ -226,7 +234,7 @@ export default function ProductDetail({ id }: { id: string }) {
           </p>
 
           {/* РАЗМЕРЫ */}
-          {product.sizes.length > 0 && (
+          {!product.soldOut && product.sizes.length > 0 && (
             <div className="mt-7 border-t border-line pt-5">
               <div className="mb-3 flex items-end justify-between gap-4">
                 <span className="eyebrow">Размер</span>
@@ -292,93 +300,110 @@ export default function ProductDetail({ id }: { id: string }) {
 
           {/* КНОПКА */}
           <div className="mt-7">
-            {product.isMystery && (
-              <div className="mb-5 border border-ink bg-paper-2/60 p-4">
-                <p className="text-[10px] font-medium uppercase tracking-[0.16em] text-ink">
-                  Важно: случайная ключница
+            {product.soldOut ? (
+              <>
+                <button
+                  type="button"
+                  disabled
+                  className="w-full cursor-not-allowed bg-ink/10 py-4 text-[10px] font-medium uppercase tracking-[0.2em] text-ink/40 md:py-5"
+                >
+                  SOLD OUT
+                </button>
+                <p className="mt-2 text-center text-[9px] uppercase tracking-[0.14em] text-muted">
+                  Эта вещь больше не доступна
                 </p>
-                <p className="mt-2 text-[12px] leading-relaxed text-muted">
-                  Вы заказываете случайную ключницу. Выбрать конкретный дизайн нельзя — вы не знаете заранее, какая именно модель приедет, это будет сюрприз при получении.
-                </p>
-              </div>
+              </>
+            ) : (
+              <>
+                {product.isMystery && (
+                  <div className="mb-5 border border-ink bg-paper-2/60 p-4">
+                    <p className="text-[10px] font-medium uppercase tracking-[0.16em] text-ink">
+                      Важно: случайная ключница
+                    </p>
+                    <p className="mt-2 text-[12px] leading-relaxed text-muted">
+                      Вы заказываете случайную ключницу. Выбрать конкретный дизайн нельзя — вы не знаете заранее, какая именно модель приедет, это будет сюрприз при получении.
+                    </p>
+                  </div>
+                )}
+
+                {product.isMystery && (
+                  <div className="mb-5 flex items-center justify-between gap-4 border-b border-line pb-5">
+                    <span className="eyebrow text-muted">Количество</span>
+                    <div className="flex items-center border border-line">
+                      <button
+                        type="button"
+                        onClick={() => setQuantity((q) => Math.max(1, q - 1))}
+                        aria-label="Уменьшить количество"
+                        className="grid h-10 w-10 place-items-center text-[14px] transition-colors hover:bg-ink hover:text-paper"
+                      >
+                        −
+                      </button>
+                      <span className="grid h-10 w-10 place-items-center border-x border-line text-[11px] tabular-nums">
+                        {quantity}
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => setQuantity((q) => Math.min(MAX_QUANTITY, q + 1))}
+                        aria-label="Увеличить количество"
+                        className="grid h-10 w-10 place-items-center text-[14px] transition-colors hover:bg-ink hover:text-paper"
+                      >
+                        +
+                      </button>
+                    </div>
+                  </div>
+                )}
+
+                {product.isMystery && (
+                  <label className="mb-5 flex cursor-pointer items-start gap-3 border border-line p-4 text-[11px] leading-relaxed text-muted">
+                    <input
+                      type="checkbox"
+                      checked={mysteryAccepted}
+                      onChange={(e) => setMysteryAccepted(e.target.checked)}
+                      className="mt-0.5 h-4 w-4 shrink-0 accent-black"
+                    />
+                    <span>Я понимаю, что получу случайную ключницу</span>
+                  </label>
+                )}
+
+                {(() => {
+                  const needsSize = product.sizes.length > 0;
+                  const sizeOk = !needsSize || Boolean(selectedSize);
+                  const mysteryOk = !product.isMystery || mysteryAccepted;
+                  const canAdd = sizeOk && mysteryOk;
+                  const resolvedSize = selectedSize || product.sizes[0] || "";
+
+                  if (canAdd) {
+                    return (
+                      <AddToCartButton
+                        productId={product.id}
+                        size={resolvedSize}
+                        quantity={product.isMystery ? quantity : 1}
+                        customText={product.isPreorder ? "Оформить предзаказ" : undefined}
+                        redirectTo={product.isPreorder ? "/checkout" : undefined}
+                      />
+                    );
+                  }
+
+                  return (
+                    <>
+                      <AddToCartButton
+                        productId={product.id}
+                        size={resolvedSize}
+                        quantity={product.isMystery ? quantity : 1}
+                        disabled
+                        customText={product.isPreorder ? "Оформить предзаказ" : undefined}
+                        redirectTo={product.isPreorder ? "/checkout" : undefined}
+                      />
+                      <p className="mt-2 text-center text-[9px] uppercase tracking-[0.14em] text-muted">
+                        {needsSize && !sizeOk
+                          ? "Выберите размер, чтобы продолжить"
+                          : "Подтвердите, что вы понимаете условия случайного выбора"}
+                      </p>
+                    </>
+                  );
+                })()}
+              </>
             )}
-
-            {product.isMystery && (
-              <div className="mb-5 flex items-center justify-between gap-4 border-b border-line pb-5">
-                <span className="eyebrow text-muted">Количество</span>
-                <div className="flex items-center border border-line">
-                  <button
-                    type="button"
-                    onClick={() => setQuantity((q) => Math.max(1, q - 1))}
-                    aria-label="Уменьшить количество"
-                    className="grid h-10 w-10 place-items-center text-[14px] transition-colors hover:bg-ink hover:text-paper"
-                  >
-                    −
-                  </button>
-                  <span className="grid h-10 w-10 place-items-center border-x border-line text-[11px] tabular-nums">
-                    {quantity}
-                  </span>
-                  <button
-                    type="button"
-                    onClick={() => setQuantity((q) => Math.min(MAX_QUANTITY, q + 1))}
-                    aria-label="Увеличить количество"
-                    className="grid h-10 w-10 place-items-center text-[14px] transition-colors hover:bg-ink hover:text-paper"
-                  >
-                    +
-                  </button>
-                </div>
-              </div>
-            )}
-
-            {product.isMystery && (
-              <label className="mb-5 flex cursor-pointer items-start gap-3 border border-line p-4 text-[11px] leading-relaxed text-muted">
-                <input
-                  type="checkbox"
-                  checked={mysteryAccepted}
-                  onChange={(e) => setMysteryAccepted(e.target.checked)}
-                  className="mt-0.5 h-4 w-4 shrink-0 accent-black"
-                />
-                <span>Я понимаю, что получу случайную ключницу</span>
-              </label>
-            )}
-
-            {(() => {
-              const needsSize = product.sizes.length > 0;
-              const sizeOk = !needsSize || Boolean(selectedSize);
-              const mysteryOk = !product.isMystery || mysteryAccepted;
-              const canAdd = sizeOk && mysteryOk;
-              const resolvedSize = selectedSize || product.sizes[0] || "";
-
-              if (canAdd) {
-                return (
-                  <AddToCartButton
-                    productId={product.id}
-                    size={resolvedSize}
-                    quantity={product.isMystery ? quantity : 1}
-                    customText={product.isPreorder ? "Оформить предзаказ" : undefined}
-                    redirectTo={product.isPreorder ? "/checkout" : undefined}
-                  />
-                );
-              }
-
-              return (
-                <>
-                  <AddToCartButton
-                    productId={product.id}
-                    size={resolvedSize}
-                    quantity={product.isMystery ? quantity : 1}
-                    disabled
-                    customText={product.isPreorder ? "Оформить предзаказ" : undefined}
-                    redirectTo={product.isPreorder ? "/checkout" : undefined}
-                  />
-                  <p className="mt-2 text-center text-[9px] uppercase tracking-[0.14em] text-muted">
-                    {needsSize && !sizeOk
-                      ? "Выберите размер, чтобы продолжить"
-                      : "Подтвердите, что вы понимаете условия случайного выбора"}
-                  </p>
-                </>
-              );
-            })()}
           </div>
 
           {/* ДЕТАЛИ */}

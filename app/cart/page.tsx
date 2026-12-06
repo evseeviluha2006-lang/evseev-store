@@ -63,6 +63,7 @@ export default function CartPage() {
   const hasMissingSize = totals.items.some(
     (item) => !item.size && item.product.sizes.length > 0
   );
+  const hasSoldOut = totals.items.some((item) => item.product.soldOut);
 
   if (!isClient) return null;
 
@@ -146,8 +147,8 @@ export default function CartPage() {
                           >
                             {item.product.name}
                           </Link>
-                          <p className="mt-1.5 text-[11px] tabular-nums text-muted">
-                            {formatPrice(item.product.price)}
+                          <p className="mt-1.5 text-[11px] tabular-nums uppercase text-muted">
+                            {item.product.soldOut ? "SOLD OUT" : formatPrice(item.product.price)}
                           </p>
                           {missingSize && (
                             <p className="mt-2 text-[9px] uppercase tracking-[0.14em] text-muted">
@@ -275,10 +276,16 @@ export default function CartPage() {
                   </p>
                 )}
 
+                {hasSoldOut && (
+                  <p className="mb-4 text-[9px] uppercase tracking-[0.14em] text-muted">
+                    В корзине есть распроданный товар. Удали его, чтобы оформить заказ.
+                  </p>
+                )}
+
                 <Link
                   href="/checkout"
                   className={`flex w-full items-center justify-center gap-3 bg-ink py-4 text-[10px] font-medium uppercase tracking-[0.2em] text-paper transition-colors hover:bg-paper hover:text-ink ${
-                    hasMissingSize ? "pointer-events-none opacity-40" : ""
+                    hasMissingSize || hasSoldOut ? "pointer-events-none opacity-40" : ""
                   }`}
                 >
                   Оформить заказ

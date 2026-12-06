@@ -21,6 +21,7 @@ export default function CheckoutPage() {
   const hasMissingSize = totals.items.some(
     (item) => !item.size && item.product.sizes.length > 0
   );
+  const hasSoldOut = totals.items.some((item) => item.product.soldOut);
 
   const handleSubmit = async (event: React.FormEvent) => {
     event.preventDefault();
@@ -32,6 +33,11 @@ export default function CheckoutPage() {
 
     if (hasMissingSize) {
       alert("Вернись в корзину и выбери размер для всех товаров.");
+      return;
+    }
+
+    if (hasSoldOut) {
+      alert("В корзине есть распроданный товар. Удали его перед оформлением.");
       return;
     }
 
@@ -224,12 +230,21 @@ export default function CheckoutPage() {
             </p>
           )}
 
+          {hasSoldOut && (
+            <p className="border border-ink bg-paper px-4 py-3 text-[10px] uppercase leading-relaxed tracking-[0.12em]">
+              В корзине есть распроданный товар.{" "}
+              <Link href="/cart" className="underline underline-offset-4">
+                Вернуться в корзину
+              </Link>
+            </p>
+          )}
+
           <div>
             <button
               type="submit"
               disabled={isSubmitting}
               className={`group flex w-full items-center justify-between gap-6 px-6 py-4 text-[10px] font-medium uppercase tracking-[0.2em] transition-colors md:py-5 ${
-                isSubmitting
+                isSubmitting || hasMissingSize || hasSoldOut
                   ? "cursor-not-allowed bg-ink/10 text-ink/40"
                   : "bg-ink text-paper hover:bg-paper hover:text-ink"
               }`}
