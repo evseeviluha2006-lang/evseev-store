@@ -14,6 +14,18 @@ export type CollectionMeta = {
 
 export const collections: CollectionMeta[] = [
   {
+    slug: "couture",
+    title: "COUTURE",
+    tag: "ONE OF ONE / ARCHIVE",
+    year: "2026",
+    cover: "/collections/protest/cover.webp",
+    href: "/collections/couture",
+    description:
+      "Кутюрные изделия в единственных экземплярах. Сюда входят образы показа PROTEST и другие вещи, которые не повторяются.",
+    count: 9,
+    countLabel: "вещей в капсуле",
+  },
+  {
     slug: "winter-2-6",
     title: "WINTER 2.6",
     tag: "ESSENTIALS & GRAPHICS",
@@ -33,7 +45,7 @@ export const collections: CollectionMeta[] = [
     href: "/collections/distressed",
     description:
       "Коллекция о разрушении и восстановлении. Потертости, разрывы и выцветшие участки — не дефекты, а история.",
-    count: 5,
+    count: 4,
   },
   {
     slug: "vlad-drobyshev",
@@ -45,18 +57,6 @@ export const collections: CollectionMeta[] = [
     description:
       "Капсула, посвященная другу. Три вещи, собранные в один образ: футболка, лонгслив и накидка.",
     count: 3,
-  },
-  {
-    slug: "protest",
-    title: "PROTEST",
-    tag: "SHOW / 30.11.2026",
-    year: "2026",
-    cover: "/collections/protest/cover.webp",
-    href: "/collections/protest",
-    description:
-      "Коллекция, посвященная показу 30 ноября 2026 года. Восемь цельных образов, собранных вручную.",
-    count: 8,
-    countLabel: "образов",
   },
 ];
 
@@ -74,6 +74,7 @@ export const collectionLabels: Record<string, string> = {
   radioevs: "RADIOEVS",
   winter: "WINTER 2.6",
   capsule: "CAPSULE DROP",
+  couture: "COUTURE",
   protest: "PROTEST",
 };
 

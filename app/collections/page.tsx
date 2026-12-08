@@ -6,7 +6,7 @@ import { collections } from "@/lib/collections";
 export const metadata: Metadata = {
   title: "Коллекции",
   description:
-    "Капсульные коллекции EVSEEV: Winter 2.6, Distressed, Влад Дробышев и PROTEST.",
+    "Капсульные коллекции EVSEEV: Couture, Winter 2.6, Distressed и Влад Дробышев.",
 };
 
 export default function CollectionsPage() {

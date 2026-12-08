@@ -13,7 +13,6 @@ export const metadata: Metadata = {
 const itemIds = [
   "distressed-pants",
   "radioevs-shirt",
-  "redholes-pants",
   "krest-jacket",
   "psyho-jacket",
 ];
