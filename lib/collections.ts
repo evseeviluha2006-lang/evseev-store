@@ -22,7 +22,7 @@ export const collections: CollectionMeta[] = [
     href: "/collections/couture",
     description:
       "Кутюрные изделия в единственных экземплярах. Сюда входят образы показа PROTEST и другие вещи, которые не повторяются.",
-    count: 9,
+    count: 10,
     countLabel: "вещей в капсуле",
   },
   {

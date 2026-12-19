@@ -506,6 +506,18 @@ export const products: Product[] = [
     category: "tops",
     limitedDrop: true,
     maxQuantity: 1,
+  },
+  {
+    id: "trahs",
+    name: "TRAHS",
+    price: 12110,
+    images: ["/trahs-1.jpg", "/trahs-2.jpg"],
+    description: "Деконструктивная зип-куртка, собранная из остатков мусора. Подходит для повседневной носки.",
+    sizes: ["ONE SIZE"],
+    collection: "couture",
+    category: "outerwear",
+    limitedDrop: true,
+    maxQuantity: 1,
   }
 ];
 
