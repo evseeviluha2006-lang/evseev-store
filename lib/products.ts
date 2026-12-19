@@ -518,6 +518,17 @@ export const products: Product[] = [
     category: "outerwear",
     limitedDrop: true,
     maxQuantity: 1,
+  },
+  {
+    id: "eimoom",
+    name: "EIMOOM",
+    price: 20990,
+    images: ["/eimoom-1.jpg", "/eimoom-2.jpg", "/eimoom-3.jpg"],
+    description: "Цельный костюм, состоящий из топа и юбки. Производственный хлопок, неокрашенный.",
+    sizes: ["ONE SIZE"],
+    collection: "couture",
+    limitedDrop: true,
+    maxQuantity: 1,
   }
 ];
 
