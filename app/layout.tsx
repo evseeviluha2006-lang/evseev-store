@@ -40,7 +40,10 @@ export const metadata: Metadata = {
     "обучение шитью Калининград",
   ],
   alternates: { canonical: "/" },
-  verification: { google: "google87a63e479c0d0bd3.html" },
+  verification: {
+    google: "google87a63e479c0d0bd3.html",
+    yandex: "13c0c5cca08da670",
+  },
   openGraph: {
     title: BRAND_TITLE,
     description: BRAND_DESCRIPTION,
