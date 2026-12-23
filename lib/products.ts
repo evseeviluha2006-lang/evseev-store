@@ -61,6 +61,7 @@ export const products: Product[] = [
       "/burgenzipper-back.jpg",
       "/burgenzipper-open.jpg",
       "/burgenzipper-detail.jpg",
+      "/burgenzipper-5.jpg",
     ],
     description:
       "Зип-худи из плотного футера. Свободный крой, капюшон с регулировкой, металлический зип.",
