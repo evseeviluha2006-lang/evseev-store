@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { getProduct } from "@/lib/products";
+import JsonLd from "@/_components/JsonLd";
 
 type Props = {
   params: Promise<{ id: string }>;
@@ -39,8 +40,42 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
-export default function ProductLayout({
+export default async function ProductLayout({
   children,
-}: Readonly<{ children: React.ReactNode }>) {
-  return children;
+  params,
+}: Readonly<{
+  children: React.ReactNode;
+  params: Promise<{ id: string }>;
+}>) {
+  const { id } = await params;
+  const product = getProduct(id);
+
+  const productJsonLd = product
+    ? {
+        "@context": "https://schema.org",
+        "@type": "Product",
+        name: product.name,
+        description: product.description,
+        image: product.images.map((src) => `https://www.evseev.store${src}`),
+        sku: product.id,
+        brand: { "@type": "Brand", name: "EVSEEV" },
+        offers: {
+          "@type": "Offer",
+          url: `https://www.evseev.store/catalog/${product.id}`,
+          priceCurrency: "RUB",
+          price: product.price,
+          availability: product.soldOut
+            ? "https://schema.org/OutOfStock"
+            : "https://schema.org/InStock",
+          seller: { "@id": "https://www.evseev.store/#organization" },
+        },
+      }
+    : null;
+
+  return (
+    <>
+      {productJsonLd ? <JsonLd data={productJsonLd} /> : null}
+      {children}
+    </>
+  );
 }
